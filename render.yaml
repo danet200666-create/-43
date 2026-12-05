@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: zxc-privat-bot
+    runtime: node
+    plan: free
+    buildCommand: npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 24.12.0
+      - key: DEMO_MODE
+        value: "true"
+      - key: BOT_TOKEN
+        sync: false
+      - key: WEBHOOK_SECRET
+        generateValue: true
+      - key: OPS_SECRET
+        generateValue: true
+      - key: CLAIM_CODE
+        generateValue: true
